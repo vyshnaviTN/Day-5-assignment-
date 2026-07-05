@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliBot — AI Chatbot</title>
+    <meta name="description" content="IntelliBot — a fast, intelligent AI chatbot powered by open-source models.">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon"><i class="fas fa-robot"></i></div>
+                    <h2>IntelliBot</h2>
+                </div>
+                <button id="close-sidebar-btn" class="mobile-only icon-btn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <button id="new-chat-btn" class="new-chat-btn">
+                <i class="fas fa-plus"></i> New conversation
+            </button>
+
+            <div class="history-label">Recent</div>
+            <div class="history-list" id="history-list"></div>
+
+            <div class="sidebar-footer">
+                <button id="theme-toggle-btn" class="sidebar-btn">
+                    <i class="fas fa-moon"></i> <span>Toggle theme</span>
+                </button>
+                <button class="sidebar-btn"
+                    onclick="alert('IntelliBot v2.0 — Powered by Phi-3-mini via Featherless AI')">
+                    <i class="fas fa-circle-info"></i> <span>About</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            <header class="top-header">
+                <button id="open-sidebar-btn" class="icon-btn"><i class="fas fa-sidebar"></i></button>
+                <div class="header-title">
+                    <span class="model-badge"><i class="fas fa-bolt"></i> Phi-3-mini</span>
+                </div>
+                <button id="clear-chat-btn" class="icon-btn" title="Clear conversation"><i
+                        class="fas fa-trash-can"></i></button>
+            </header>
+
+            <div class="chat-container" id="chat-container">
+
+                <!-- Landing -->
+                <div class="landing-view" id="landing-view">
+                    <div class="landing-glow">
+                        <div class="landing-logo"><i class="fas fa-robot"></i></div>
+                    </div>
+                    <h1>Hello, I'm IntelliBot</h1>
+                    <p>Your intelligent AI assistant. Ask me anything.</p>
+
+                    <div class="suggestion-grid">
+                        <div class="suggestion-card" onclick="fillInput(this)">
+                            <strong>✍️ Write something</strong>
+                            Draft a professional email for a job application
+                        </div>
+                        <div class="suggestion-card" onclick="fillInput(this)">
+                            <strong>💡 Explain a concept</strong>
+                            Explain quantum computing in simple terms
+                        </div>
+                        <div class="suggestion-card" onclick="fillInput(this)">
+                            <strong>🐍 Generate code</strong>
+                            Write a Python function to sort a list of dicts
+                        </div>
+                        <div class="suggestion-card" onclick="fillInput(this)">
+                            <strong>🌍 General knowledge</strong>
+                            What are the most spoken languages in the world?
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages -->
+                <div class="chat-messages" id="chat-messages"></div>
+            </div>
+
+            <!-- Input -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea id="message-input" placeholder="Message IntelliBot…" rows="1"></textarea>
+                    <button id="send-btn" class="send-btn" title="Send"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <div class="footer-text">IntelliBot can make mistakes. Verify important information.</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+        // Helper so suggestion cards fill the input
+        function fillInput(card) {
+            const secondary = card.querySelector('strong').nextSibling;
+            const text = secondary ? secondary.textContent.trim() : card.textContent.trim();
+            document.getElementById('message-input').value = text;
+            document.getElementById('message-input').focus();
+        }
+    </script>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
